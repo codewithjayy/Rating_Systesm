@@ -11,15 +11,8 @@ import Navbar from "../../components/Navbar";
 
 const Stores = () => {
 
-  const [stores,
-    setStores] =
-    useState([]);
 
-  useEffect(() => {
-    fetchStores();
-  }, []);
-
-  const fetchStores =
+      const fetchStores =
     async () => {
 
       try {
@@ -34,6 +27,15 @@ const Stores = () => {
         console.log(error);
       }
     };
+
+  const [stores,
+    setStores] =
+    useState([]);
+
+  useEffect(() => {
+    fetchStores();
+  }, []);
+
 
   return (
   <>

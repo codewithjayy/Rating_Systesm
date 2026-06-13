@@ -11,14 +11,6 @@ import Navbar from "../../components/Navbar";
 import Loading from "../../components/Loading";
 
 const OwnerDashboard = () => {
-
-  const [data, setData] =
-    useState(null);
-
-  useEffect(() => {
-    fetchDashboard();
-  }, []);
-
   const fetchDashboard =
     async () => {
 
@@ -34,6 +26,14 @@ const OwnerDashboard = () => {
         console.log(error);
       }
     };
+  const [data, setData] =
+    useState(null);
+
+  useEffect(() => {
+    fetchDashboard();
+  }, []);
+
+
 
 if (!data) {
   return <Loading />;

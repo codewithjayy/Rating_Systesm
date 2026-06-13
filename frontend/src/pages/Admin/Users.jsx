@@ -10,17 +10,6 @@ import {
 import Navbar from "../../components/Navbar";
 
 const Users = () => {
-
-  const [users,
-    setUsers] =
-    useState([]);
-
-  useEffect(() => {
-
-    fetchUsers();
-
-  }, []);
-
   const fetchUsers =
   async () => {
 
@@ -36,6 +25,17 @@ const Users = () => {
       console.log(error);
     }
   };
+  const [users,
+    setUsers] =
+    useState([]);
+
+  useEffect(() => {
+
+    fetchUsers();
+
+  }, []);
+
+
 
  return (
   <>

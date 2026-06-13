@@ -7,14 +7,7 @@ import { useNavigate } from "react-router-dom";
 
 import Loading from "../../components/Loading";
 const Dashboard = () => {
-  const navigate = useNavigate();
-  const [dashboard, setDashboard] = useState(null);
-
-
-  useEffect(() => {
-    fetchDashboard();
-  }, []);
-  const fetchDashboard = async () => {
+    const fetchDashboard = async () => {
 
     try {
       
@@ -25,6 +18,14 @@ const Dashboard = () => {
       console.log(error);
     }
   };
+  const navigate = useNavigate();
+  const [dashboard, setDashboard] = useState(null);
+
+
+  useEffect(() => {
+    fetchDashboard();
+  }, []);
+
 
 if (!dashboard) {
   return <Loading />;

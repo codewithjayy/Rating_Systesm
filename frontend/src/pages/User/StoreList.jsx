@@ -6,6 +6,15 @@ import { submitRating } from "../../services/ratingService";
 import Navbar from "../../components/Navbar";
 
 const StoreList = () => {
+
+    const fetchStores = async () => {
+    try {
+      const data = await getStores(search);
+      setStores(data);
+    } catch (error) {
+      console.log(error);
+    }
+  };
   const [stores, setStores] = useState([]);
   const [search, setSearch] = useState("");
   const [ratings, setRatings] = useState({});
@@ -14,14 +23,7 @@ const StoreList = () => {
     fetchStores();
   }, []);
 
-  const fetchStores = async () => {
-    try {
-      const data = await getStores(search);
-      setStores(data);
-    } catch (error) {
-      console.log(error);
-    }
-  };
+
 
   const handleRating = async (storeId) => {
     try {

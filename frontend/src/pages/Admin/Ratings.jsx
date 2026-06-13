@@ -6,15 +6,8 @@ import Navbar from "../../components/Navbar";
 import Loading from "../../components/Loading";
 
 const Ratings = () => {
-  const [ratings, setRatings] = useState([]);
 
-  const [loading, setLoading] = useState(true);
-
-  useEffect(() => {
-    fetchRatings();
-  }, []);
-
-  const fetchRatings = async () => {
+     const fetchRatings = async () => {
     try {
       const data = await getRatings();
 
@@ -25,6 +18,15 @@ const Ratings = () => {
       setLoading(false);
     }
   };
+  const [ratings, setRatings] = useState([]);
+
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    fetchRatings();
+  }, []);
+
+ 
 
   if (loading) {
     return <Loading />;
